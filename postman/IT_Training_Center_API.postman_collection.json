@@ -8,6 +8,11 @@
   "variable": [
     {
       "key": "baseUrl",
+      "value": "https://trienkhaiweb.onrender.com",
+      "type": "string"
+    },
+    {
+      "key": "localBaseUrl",
       "value": "http://localhost:3000",
       "type": "string"
     }

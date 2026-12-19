@@ -104,11 +104,19 @@ Tìm kiếm khóa học theo tên (không phân biệt chữ hoa/chữ thường
 
 1. Mở Postman -> chọn **Import**.
 2. Chọn file `postman/IT_Training_Center_API.postman_collection.json`.
-3. Collection đã cấu hình sẵn biến `baseUrl = http://localhost:3000`. Khi đã deploy lên Render, chỉ cần đổi `baseUrl` thành URL Backend trên Internet.
+3. Collection đã cấu hình sẵn biến `baseUrl = https://trienkhaiweb.onrender.com` để kiểm thử trực tiếp trên Internet. Nếu muốn kiểm thử cục bộ, đổi `baseUrl` sang `http://localhost:3000` (hoặc giá trị của biến `localBaseUrl`).
 
 ## 6. Triển khai (Deploy)
 
-- **GitHub Repository:** https://github.com/HauPhan-devJava2103/TrienKhaiWeb
-- **Render Backend URL:** *(cập nhật ở bước deploy)*
+- **GitHub Repository:** *(cập nhật ở bước deploy)*
+- **Render Backend URL:** https://trienkhaiweb.onrender.com
 - **Build Command:** `npm install`
 - **Start Command:** `npm start`
+
+### Đường dẫn kiểm thử trực tiếp (Live)
+- Health check: https://trienkhaiweb.onrender.com/health
+- Thông tin trung tâm: https://trienkhaiweb.onrender.com/api/center
+- Danh sách khóa học: https://trienkhaiweb.onrender.com/api/courses
+- Khóa học đang mở: https://trienkhaiweb.onrender.com/api/courses?status=true
+- Chi tiết khóa học: https://trienkhaiweb.onrender.com/api/courses/1
+- Tìm kiếm khóa học: https://trienkhaiweb.onrender.com/api/courses/search?name=React
