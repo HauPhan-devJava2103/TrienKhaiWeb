@@ -1,0 +1,221 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-1912-4000-8000-000000000001",
+    "name": "IT Training Center Backend API",
+    "description": "Bộ sưu tập kiểm thử Postman cho Backend API Trung tâm Đào tạo Tin học (BTTRIENKHAIWEB).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check (GET /health)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "2. Center Info (GET /api/center)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/center",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "center"]
+        }
+      }
+    },
+    {
+      "name": "3. All Courses (GET /api/courses)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses"]
+        }
+      }
+    },
+    {
+      "name": "3b. Open Courses Only - status=true",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses?status=true",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses"],
+          "query": [
+            {
+              "key": "status",
+              "value": "true"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "3c. Open Courses Only - open=true",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses?open=true",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses"],
+          "query": [
+            {
+              "key": "open",
+              "value": "true"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "3d. Invalid Filter - status=false (400)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses?status=false",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses"],
+          "query": [
+            {
+              "key": "status",
+              "value": "false"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Course Detail - Found (GET /api/courses/1)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "1"]
+        }
+      }
+    },
+    {
+      "name": "4b. Course Detail - Not Found (GET /api/courses/999)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "999"]
+        }
+      }
+    },
+    {
+      "name": "4c. Course Detail - Invalid ID (GET /api/courses/abc)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/abc",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "abc"]
+        }
+      }
+    },
+    {
+      "name": "5. Search Courses - React",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/search?name=React",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "search"],
+          "query": [
+            {
+              "key": "name",
+              "value": "React"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5b. Search Courses - lowercase react",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/search?name=react",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "search"],
+          "query": [
+            {
+              "key": "name",
+              "value": "react"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5c. Search Courses - Not Found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/search?name=KhongTonTai",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "search"],
+          "query": [
+            {
+              "key": "name",
+              "value": "KhongTonTai"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5d. Search Courses - Missing name (400)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/search",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "search"]
+        }
+      }
+    },
+    {
+      "name": "6. Root Info (GET /)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": ["{{baseUrl}}"],
+          "path": [""]
+        }
+      }
+    }
+  ]
+}
